@@ -2,12 +2,20 @@ name: VOC Send Bot
 
 on:
   schedule:
-    - cron: '0 23 * * 0-4'
+    # KST 06:07 / 07:07 / 08:07 (월~금) - 정각을 피해 3번 시도
+    - cron: '7 21 * * 0-4'
+    - cron: '7 22 * * 0-4'
+    - cron: '7 23 * * 0-4'
   workflow_dispatch:
+
+concurrency:
+  group: voc-send
+  cancel-in-progress: false
 
 jobs:
   send-voc-message:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
 
     steps:
       - name: 코드 체크아웃
